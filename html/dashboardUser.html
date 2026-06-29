@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - StayPeriod</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="/img/sp_logotype.png" alt="StayPeriod Logo" class="logo">
+        <h1>🏠 StayPeriod</h1>
+        <div class="header-actions">
+            <span id="userName">Bienvenido, Usuario</span>
+            <span id="userRol" style="color: #ffe0e0; font-size: 0.9rem;"></span>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN PARA RENTADOR -->
+        <div id="renterSection">
+            <section aria-labelledby="search-title">
+                <h2 id="search-title">🔍 Buscar alquileres</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchLocation" placeholder="Ubicación..." />
+                    <input type="number" id="searchPrice" placeholder="Precio máximo mensual..." />
+                    <input type="number" id="searchCapacity" placeholder="Capacidad..." />
+                    <button onclick="searchRentals()">Buscar</button>
+                    <button onclick="loadAllRentals()" class="btn-primary">Mostrar todos</button>
+                </div>
+            </section>
+
+            <section aria-labelledby="rentals-title">
+                <h2 id="rentals-title">📋 Alquileres disponibles</h2>
+                <div id="rentalsContainer" class="card-grid">
+                    <p>Cargando alquileres...</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="requests-title">
+                <h2 id="requests-title">📬 Mis solicitudes</h2>
+                <div id="requestsContainer" class="card-grid">
+                    <p>Cargando solicitudes...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECCIÓN PARA PROPIETARIO -->
+        <div id="ownerSection" style="display: none;">
+            <section aria-labelledby="publish-title">
+                <h2 id="publish-title">📢 Publicar nueva vivienda</h2>
+                <form id="publishForm" style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="rentalName">Nombre de la vivienda</label>
+                            <input type="text" id="rentalName" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="rentalLocation">Ubicación</label>
+                            <input type="text" id="rentalLocation" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="rentalCapacity">Capacidad (personas)</label>
+                            <input type="number" id="rentalCapacity" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="rentalPrice">Precio por mes ($)</label>
+                            <input type="number" step="0.01" id="rentalPrice" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalDetails">Detalles de la vivienda</label>
+                        <textarea id="rentalDetails" rows="4" placeholder="Descripción de la vivienda, servicios, etc..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Publicar vivienda</button>
+                </form>
+            </section>
+
+            <section aria-labelledby="my-rentals-title">
+                <h2 id="my-rentals-title">🏘️ Mis publicaciones</h2>
+                <div id="myRentalsContainer" class="card-grid">
+                    <p>Cargando publicaciones...</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="requests-link">
+                <h2 id="requests-link">📬 Solicitudes recibidas</h2>
+                <div style="text-align: center; padding: 1rem;">
+                    <p>Gestiona las solicitudes de tus viviendas</p>
+                    <button class="btn-primary" onclick="window.location.href='dashboardRequest.html'" style="width: auto; padding: 0.8rem 2rem;">
+                        📨 Ver solicitudes recibidas
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayPeriod. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/dashboardUser.js"></script>
+</body>
+</html>

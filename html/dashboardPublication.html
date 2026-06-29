@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicaciones - StayPeriod</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="/img/sp_logotype.png" alt="StayPeriod Logo" class="logo">
+        <h1>📢 Publicaciones</h1>
+        <div class="header-actions">
+            <span id="userName">Usuario</span>
+            <span id="userRol" style="color: #ffe0e0; font-size: 0.9rem;"></span>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+            <button class="btn-primary" onclick="goBack()">⬅ Volver</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- VISTA PARA RENTADOR -->
+        <div id="renterView">
+            <section aria-labelledby="publications-title">
+                <h2 id="publications-title">🔍 Publicaciones disponibles</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchPublication" placeholder="Buscar por ubicación..." />
+                    <input type="number" id="searchPriceMax" placeholder="Precio máximo..." />
+                    <button onclick="searchPublications()">Buscar</button>
+                    <button onclick="loadAllPublications()" class="btn-primary">Mostrar todas</button>
+                </div>
+                <div id="publicationsContainer" class="card-grid">
+                    <p>Cargando publicaciones...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- VISTA PARA PROPIETARIO -->
+        <div id="ownerView" style="display: none;">
+            <section aria-labelledby="my-publications-title">
+                <h2 id="my-publications-title">📋 Mis publicaciones</h2>
+                <button class="btn-primary" onclick="showCreatePublication()" style="margin-bottom: 20px;">
+                    ➕ Crear nueva publicación
+                </button>
+
+                <div id="createPublicationForm" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 10px; margin-bottom: 20px;">
+                    <h3>Nueva publicación</h3>
+                    <div class="form-group">
+                        <label for="pubRentalId">Seleccionar vivienda</label>
+                        <select id="pubRentalId" required>
+                            <option value="">Selecciona una vivienda...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pubDate">Fecha de publicación</label>
+                        <input type="date" id="pubDate" required />
+                    </div>
+                    <button onclick="savePublication()" class="btn-primary">Publicar</button>
+                    <button onclick="hideCreatePublication()" class="btn-danger">Cancelar</button>
+                </div>
+
+                <div id="myPublicationsContainer" class="card-grid">
+                    <p>Cargando publicaciones...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayPeriod. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/dashboardPublication.js"></script>
+</body>
+</html>

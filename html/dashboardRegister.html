@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - StayPeriod</title>
+    <link rel="stylesheet" href="/css/dashboardRegister.css">
+</head>
+<body>
+    <header>
+        <img src="/img/sp_logotype.png" alt="StayPeriod Logo" class="logo">
+        <h1>📝 Registro a StayPeriod</h1>
+    </header>
+
+    <main>
+        <section aria-labelledby="iniciar-registro">
+            <h2 id="iniciar-registro">Ingresa tus datos</h2>
+            <form id="registerForm">
+                <div>
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name"
+                    placeholder="Nombre Apellido" required>
+                </div>
+                <div>
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email"
+                    placeholder="tu@correo.com" required>
+                </div>
+                <div>
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password"
+                    placeholder="Mínimo 8 caracteres" required>
+                </div>
+                <div>
+                    <label for="rol">Registrarse como</label>
+                    <select id="rol" name="rol" required>
+                        <option value="rentador">Rentador</option>
+                        <option value="propietario">Propietario</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" id="register-bottom">Registrarse</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 20px;">
+                <p>¿Ya tienes cuenta? <a href="/index.html" style="color: #dc3545;">Iniciar sesión</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayPeriod. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/dashboerderRegister.js"></script>
+</body>
+</html>

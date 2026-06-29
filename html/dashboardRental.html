@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Alquiler - StayPeriod</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="/img/sp_logotype.png" alt="StayPeriod Logo" class="logo">
+        <h1>🏠 Detalle de alquiler</h1>
+        <div class="header-actions">
+            <span id="userName">Usuario</span>
+            <span id="userRol" style="color: #ffe0e0; font-size: 0.9rem;"></span>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+            <button class="btn-primary" onclick="goBack()">⬅ Volver</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="rentalDetailSection">
+            <div id="rentalInfo" style="padding: 20px; background: #f8f9fa; border-radius: 10px; margin-bottom: 20px;">
+                <h2 id="rentalNameDisplay">Nombre de la vivienda</h2>
+                <p><strong>📍 Ubicación:</strong> <span id="rentalLocationDisplay"></span></p>
+                <p><strong>👥 Capacidad:</strong> <span id="rentalCapacityDisplay"></span> personas</p>
+                <p><strong>💰 Precio por mes:</strong> $<span id="rentalPriceDisplay"></span></p>
+                <p><strong>📝 Detalles:</strong> <span id="rentalDetailsDisplay"></span></p>
+            </div>
+
+            <div id="renterActions">
+                <button class="btn-primary" onclick="requestRental()" style="width: 100%; padding: 15px; font-size: 1.2rem;">
+                    📩 Solicitar este alquiler
+                </button>
+            </div>
+
+            <div id="ownerActions" style="display: none;">
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-warning" onclick="editRental()" style="flex: 1; padding: 15px;">✏️ Editar</button>
+                    <button class="btn-danger" onclick="deleteRental()" style="flex: 1; padding: 15px;">🗑️ Eliminar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayPeriod. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/dashboardRental.js"></script>
+</body>
+</html>

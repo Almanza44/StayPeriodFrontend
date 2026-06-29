@@ -1,0 +1,187 @@
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* fuente y fondo */
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b35 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Main - contenedor principal */
+main {
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+section {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+section h2 {
+    color: #dc3545;
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+section p {
+    color: #4a5568;
+    text-align: center;
+}
+
+/* presentación */
+.present {
+    background: white;
+    padding: 1.5rem;
+    border-bottom: 3px solid #ff6b35;
+}
+
+.present h2 {
+    color: #dc3545;
+    margin-bottom: 0.5rem;
+}
+
+.present p {
+    color: #555;
+}
+
+/* formulario */
+form div {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #fde8e8;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #ff6b35;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+/* botón login */
+#login-buttom {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #dc3545 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#login-buttom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+#login-buttom:active {
+    transform: translateY(0);
+}
+
+#login-buttom:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* enlaces */
+section a {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+section a:hover {
+    color: #ff6b35;
+    text-decoration: underline;
+}
+
+/* mensaje de registro */
+section:last-child {
+    background: #fef8f8;
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px solid #fde8e8;
+}
+
+section:last-child h3 {
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+/* footer */
+footer {
+    margin-top: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 1rem;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* responsive */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    section {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - StayPeriod</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="/img/sp_logotype.png" alt="StayPeriod Logo" class="logo">
+        <h1>⚙️ Panel de Administración</h1>
+        <div class="header-actions">
+            <span id="userName">Administrador</span>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN 1: GESTIÓN DE USUARIOS -->
+        <section aria-labelledby="users-title" id="adminUsersSection">
+            <h2 id="users-title">👥 Gestión de Usuarios</h2>
+            <div class="search-bar">
+                <input type="text" id="searchUser" placeholder="Buscar por nombre o email..." />
+                <select id="searchRol">
+                    <option value="">Todos los roles</option>
+                    <option value="rentador">Rentador</option>
+                    <option value="propietario">Propietario</option>
+                    <option value="admin">Administrador</option>
+                </select>
+                <button onclick="searchUsers()">Buscar</button>
+                <button onclick="loadAllUsers()" class="btn-primary">Mostrar todos</button>
+            </div>
+            <div id="usersContainer" class="card-grid">
+                <p>Cargando usuarios...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: GESTIÓN DE ALQUILERES -->
+        <section aria-labelledby="rentals-title" id="adminRentalsSection">
+            <h2 id="rentals-title">🏠 Gestión de Alquileres</h2>
+            <form id="rentalForm" style="margin-bottom: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <h3>➕ Crear nuevo alquiler</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="rentalName">Nombre de la vivienda</label>
+                        <input type="text" id="rentalName" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalLocation">Ubicación</label>
+                        <input type="text" id="rentalLocation" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalCapacity">Capacidad (personas)</label>
+                        <input type="number" id="rentalCapacity" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalPrice">Precio por mes ($)</label>
+                        <input type="number" step="0.01" id="rentalPrice" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="rentalDetails">Detalles</label>
+                    <textarea id="rentalDetails" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Guardar alquiler</button>
+            </form>
+
+            <div class="search-bar">
+                <input type="text" id="searchRental" placeholder="Buscar por nombre o ubicación..." />
+                <input type="number" id="searchPriceMax" placeholder="Precio máximo mensual..." />
+                <button onclick="searchRentals()">Buscar</button>
+                <button onclick="loadAllRentals()" class="btn-primary">Mostrar todos</button>
+            </div>
+            <div id="rentalsContainer" class="card-grid">
+                <p>Cargando alquileres...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GESTIÓN DE PUBLICACIONES -->
+        <section aria-labelledby="publications-title" id="adminPublicationsSection">
+            <h2 id="publications-title">📢 Gestión de Publicaciones</h2>
+            <div class="search-bar">
+                <input type="date" id="searchDate" />
+                <input type="text" id="searchPublisher" placeholder="Buscar por publicador..." />
+                <button onclick="searchPublications()">Buscar</button>
+                <button onclick="loadAllPublications()" class="btn-primary">Mostrar todos</button>
+            </div>
+            <div id="publicationsContainer" class="card-grid">
+                <p>Cargando publicaciones...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: GESTIÓN DE SOLICITUDES -->
+        <section aria-labelledby="requests-title" id="adminRequestsSection">
+            <h2 id="requests-title">📬 Gestión de Solicitudes</h2>
+            <div class="search-bar">
+                <input type="date" id="filterDateStart" />
+                <input type="date" id="filterDateEnd" />
+                <select id="filterStatus">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="aceptada">Aceptada</option>
+                    <option value="rechazada">Rechazada</option>
+                </select>
+                <button onclick="filterRequests()">Filtrar</button>
+                <button onclick="loadAllRequests()" class="btn-primary">Mostrar todos</button>
+            </div>
+            <div id="requestsContainer" class="card-grid">
+                <p>Cargando solicitudes...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: RESUMEN DEL SISTEMA -->
+        <section aria-labelledby="summary-title">
+            <h2 id="summary-title">📊 Resumen del sistema</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div class="card" style="text-align: center;">
+                    <h3>👥 Usuarios</h3>
+                    <p id="totalUsers" style="font-size: 2rem; font-weight: bold; color: #dc3545;">0</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3>🏠 Alquileres</h3>
+                    <p id="totalRentals" style="font-size: 2rem; font-weight: bold; color: #ff6b35;">0</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3>📢 Publicaciones</h3>
+                    <p id="totalPublications" style="font-size: 2rem; font-weight: bold; color: #f39c12;">0</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3>📬 Solicitudes</h3>
+                    <p id="totalRequests" style="font-size: 2rem; font-weight: bold; color: #e74c3c;">0</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayPeriod. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
